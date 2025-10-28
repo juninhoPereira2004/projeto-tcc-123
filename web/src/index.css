@@ -1,0 +1,183 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* FITWAY Design System - Esportivo, Tecnológico, Minimalista */
+
+@layer base {
+  :root {
+    /* FITWAY Brand Colors - High Contrast */
+    --fitway-green: 150 85% 45%;       /* #00CC66 - Verde vibrante principal */
+    --fitway-neon: 109 100% 60%;       /* #4DFF1A - Neon mais brilhante */
+    --fitway-dark: 220 50% 5%;         /* #050609 - Preto profundo */
+    --fitway-light: 220 25% 12%;       /* #15181E - Cinza muito escuro */
+    --fitway-gray: 220 15% 35%;        /* #4A5568 - Cinza com melhor contraste */
+    
+    /* Semantic tokens - High Contrast */
+    --background: var(--fitway-dark);
+    --foreground: 0 0% 98%;
+    
+    --card: var(--fitway-light);
+    --card-foreground: 0 0% 98%;
+    
+    --primary: var(--fitway-green);
+    --primary-foreground: var(--fitway-dark);
+    
+    --secondary: var(--fitway-gray);
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: var(--fitway-light);
+    --muted-foreground: 0 0% 85%;
+    
+    --accent: var(--fitway-neon);
+    --accent-foreground: var(--fitway-dark);
+    
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+    
+    --border: 220 15% 25%;
+    --input: var(--fitway-light);
+    --ring: var(--fitway-green);
+    
+    --radius: 0.75rem;
+    
+    /* Sport Dashboard */
+    --dashboard-bg: var(--fitway-dark);
+    --dashboard-fg: 0 0% 98%;
+    --dashboard-card: var(--fitway-light);
+    --dashboard-border: 220 15% 20%;
+    
+    /* Gradients */
+    --gradient-sport: linear-gradient(135deg, hsl(var(--fitway-green)), hsl(var(--fitway-neon)));
+    --gradient-dark: linear-gradient(135deg, hsl(var(--fitway-dark)), hsl(var(--fitway-light)));
+    --gradient-hero: linear-gradient(135deg, hsl(var(--fitway-dark)) 0%, hsl(var(--fitway-light)) 50%, hsl(var(--fitway-green) / 0.1) 100%);
+    
+    /* Shadows */
+    --shadow-glow: 0 0 40px hsl(var(--fitway-green) / 0.4);
+    --shadow-neon: 0 0 20px hsl(var(--fitway-neon) / 0.6);
+    --shadow-card: 0 10px 30px -10px hsl(var(--fitway-dark) / 0.3);
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+  
+  .dark {
+    --background: var(--fitway-dark);
+    --foreground: 0 0% 98%;
+    
+    --card: var(--fitway-light);
+    --card-foreground: 0 0% 98%;
+    
+    --primary: var(--fitway-green);
+    --primary-foreground: var(--fitway-dark);
+    
+    --secondary: var(--fitway-gray);
+    --secondary-foreground: 0 0% 98%;
+    
+    --muted: var(--fitway-light);
+    --muted-foreground: 0 0% 85%;
+    
+    --accent: var(--fitway-neon);
+    --accent-foreground: var(--fitway-dark);
+    
+    --border: var(--dashboard-border);
+    --input: var(--fitway-light);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  /* Sport Card */
+  .sport-card {
+    @apply bg-card rounded-lg p-6 shadow-[var(--shadow-card)] border border-border/50 hover:shadow-[var(--shadow-glow)] transition-[var(--transition-smooth)];
+  }
+  
+  /* Neon Effect */
+  .neon-glow {
+    @apply shadow-[var(--shadow-neon)] transition-[var(--transition-smooth)];
+  }
+  
+  /* Hero Gradient */
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+  
+  /* Sport Gradient */
+  .sport-gradient {
+    background: var(--gradient-sport);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fix z-index hierarchy for overlays */
+@layer utilities {
+  /* Popper wrapper precisa estar acima do Dialog (resolve stacking context do transform) */
+  [data-radix-popper-content-wrapper] { z-index: 300 !important; }
+  
+  /* Dialogs e AlertDialogs (overlay:200, content:210) */
+  [data-radix-dialog-overlay] { z-index: 200 !important; }
+  [data-radix-dialog-content] { z-index: 210 !important; }
+  
+  /* Select dropdowns (acima do dialog content e outros poppers) */
+  [role="listbox"],
+  [data-radix-select-content] { z-index: 300 !important; }
+  
+  /* Select viewport wrapper */
+  [data-radix-select-viewport] { position: relative !important; z-index: 1 !important; }
+  
+  /* Select trigger */
+  [data-radix-select-trigger] { position: relative !important; z-index: 1 !important; }
+  
+  /* Toasts devem ficar acima de tudo */
+  [data-sonner-toaster] { z-index: 1000 !important; }
+}
+
+/* Garantir que Portal do Select sempre renderiza acima */
+@layer base {
+  /* Radix generic portal baseline (não competir com Select/Toast) */
+  [data-radix-portal] { z-index: auto; }
+}
+
+/* Melhorar visibilidade do DropdownMenu */
+@layer components {
+  [data-radix-dropdown-menu-content] {
+    background: hsl(var(--card)) !important;
+    border: 2px solid hsl(var(--border)) !important;
+    box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8),
+                0 0 20px rgba(0, 204, 102, 0.15) !important;
+  }
+  
+  /* Dialog não deve cortar Selects - overflow só no conteúdo interno */
+  [data-radix-dialog-content] {
+    overflow: visible !important;
+  }
+  
+  /* Scroll no conteúdo do Dialog, não no Dialog em si */
+  [data-radix-dialog-content] > div {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}

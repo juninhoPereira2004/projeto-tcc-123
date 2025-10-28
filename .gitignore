@@ -1,0 +1,62 @@
+# Dependências
+node_modules/
+vendor/
+
+# Arquivos de ambiente
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Logs
+*.log
+logs/
+storage/logs/
+
+# Cache do Laravel
+bootstrap/cache/
+storage/framework/cache/
+storage/framework/sessions/
+storage/framework/views/
+
+# Build do React
+dist/
+build/
+
+# Docker
+.docker/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Composer
+composer.phar
+composer.lock
+
+# NPM
+package-lock.json
+yarn.lock
+
+# Banco de dados local
+*.sqlite
+*.sqlite3
+
+# Uploads
+storage/app/public/uploads/
+
+# Testes
+coverage/
+.phpunit.result.cache
+
+# Outros
+*.tmp
+*.temp
+.cache/
